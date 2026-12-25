@@ -1,4 +1,5 @@
 import { X509Certificate } from 'node:crypto';
+import { rootCertificates } from 'node:tls';
 import { describe, expect, it, vi } from 'vitest';
 
 interface GotExtendOptions {
@@ -160,11 +161,12 @@ describe('SvyunClient', () => {
       }),
     );
     const certificateAuthority = gotMock.options.https?.certificateAuthority;
-    expect(certificateAuthority).toHaveLength(2);
-    expect(new X509Certificate(certificateAuthority![0]!).subject).toContain(
+    expect(certificateAuthority).toHaveLength(rootCertificates.length + 2);
+    expect(certificateAuthority).toEqual(expect.arrayContaining([...rootCertificates]));
+    expect(new X509Certificate(certificateAuthority!.at(-2)!).subject).toContain(
       'CN=SSL.com TLS Issuing RSA CA R1',
     );
-    expect(new X509Certificate(certificateAuthority![1]!).subject).toContain(
+    expect(new X509Certificate(certificateAuthority!.at(-1)!).subject).toContain(
       'CN=SSL.com TLS RSA Root CA 2022',
     );
 
