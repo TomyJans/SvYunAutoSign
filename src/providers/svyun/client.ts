@@ -1,4 +1,5 @@
 import { createCipheriv } from 'node:crypto';
+import { rootCertificates } from 'node:tls';
 import got, { type Got } from 'got';
 import { CookieJar } from 'tough-cookie';
 import type {
@@ -104,7 +105,11 @@ r5nsLFR+jM4uElZI7xc7P0peYNLcdDa8pUNjyw9bowJWCZ4kLOGGgYz+qxcs+sji
 Mho6/4UIyYOf8kpIEFR3N+2ivEC+5BB09+Rbu7nzifmPQdjH5FCQNYA+HLhNkNPU
 98OwoX6EyneSMSy4kLGCenROmxMmtNVQZlR4rmA=
 -----END CERTIFICATE-----`;
-const SSL_DOT_COM_CA_CHAIN = [SSL_DOT_COM_TLS_ISSUING_RSA_CA_R1, SSL_DOT_COM_TLS_RSA_ROOT_CA_2022];
+const SSL_DOT_COM_CA_CHAIN = [
+  ...rootCertificates,
+  SSL_DOT_COM_TLS_ISSUING_RSA_CA_R1,
+  SSL_DOT_COM_TLS_RSA_ROOT_CA_2022,
+];
 
 export class SvyunClient implements SvyunClientLike {
   private readonly http: SvyunHttpLike;
